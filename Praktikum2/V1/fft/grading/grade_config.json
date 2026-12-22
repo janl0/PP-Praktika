@@ -1,0 +1,32 @@
+{
+  "fftapp": "build/fftapp",
+  "seed": 42,
+  "env": {},
+
+  "correctness": {
+    "reference": "dft",
+    "log2n": [1, 2, 3, 5, 8, 10, 12, 13, 14],
+    "threads": [1, 2, 4],
+    "rtol": null,
+    "backends": "*"
+  },
+
+  "speedup": {
+    "repeat": 5,
+    "warmup": 1,
+    "stat": "median_ms",
+    "retries": 2,
+    "points": [
+      {"threads": 2, "log2n": 22},
+      {"threads": 4, "log2n": 22}
+    ],
+    "rules": [
+      {"backend": "radix2_omp",            "min_speedup": 1.2},
+      {"backend": "recursive_omp",         "min_speedup": 1.2},
+      {"backend": "radix2_complex_omp",    "min_speedup": 1.3},
+      {"backend": "recursive_complex_omp", "min_speedup": 1.2},
+      {"backend": "dft_omp", "threads": [2, 4], "log2n": [12], "min_speedup": 1.3},
+      {"backend": "dft_omp", "threads": [4],    "log2n": [12], "min_speedup": 1.8}
+    ]
+  }
+}

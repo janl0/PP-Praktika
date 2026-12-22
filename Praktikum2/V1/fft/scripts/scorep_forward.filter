@@ -1,0 +1,10 @@
+# Score-P filter that keeps only the backends' forward() functions (compile time:
+# scorep --instrument-filter=...). Everything else is not instrumented, so the time of the
+# helpers (fft_rec_serial, fft_rec_task, butterfly loops, ...) is part of forward's time and
+# the overhead stays negligible, even for the recursion with millions of calls. OpenMP
+# constructs (parallel regions, tasks) are still instrumented by OPARI2.
+# Rules are evaluated top to bottom; the last match wins.
+SCOREP_REGION_NAMES_BEGIN
+  EXCLUDE *
+  INCLUDE *Backend::forward*
+SCOREP_REGION_NAMES_END

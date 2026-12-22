@@ -1,0 +1,11 @@
+{
+  "n": 4096,
+  "seed": 42,
+  "sample_rate": 1000.0,
+  "dc_offset": 0.0,
+  "components": [
+    {"type": "sine", "amplitude": 1.0, "frequency": 50.0, "phase": 0.0},
+    {"type": "sine", "amplitude": 0.5, "frequency": 120.0, "phase": 1.57}
+  ],
+  "noise": {"type": "gaussian", "sigma": 0.3}
+}

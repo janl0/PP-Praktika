@@ -1,0 +1,14 @@
+{
+  "n": 4096,
+  "seed": 7,
+  "sample_rate": 1000.0,
+  "dc_offset": 0.05,
+  "components": [
+    {"type": "sine", "amplitude": 1.0, "frequency": 50.0, "phase": 0.0},
+    {"type": "sine", "amplitude": 0.5, "frequency": 120.0, "phase": 1.57},
+    {"type": "square", "amplitude": 0.2, "frequency": 7.0, "phase": 0.0},
+    {"type": "chirp", "amplitude": 0.3, "f0": 10.0, "f1": 200.0, "phase": 0.0},
+    {"type": "impulse", "amplitude": 0.5, "position": 1000}
+  ],
+  "noise": {"type": "uniform", "sigma": 0.1}
+}
