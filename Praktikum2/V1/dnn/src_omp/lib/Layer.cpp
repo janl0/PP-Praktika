@@ -55,6 +55,7 @@ void Layer::forwardPropagation(const std::vector<double>& previousLayerOutput) {
         preActivationOutput[i] = dotProduct(weights[i], previousLayerOutput) + bias[i];
     }
 
+#pragma omp parallel for
     activationOutput.assign(layerOutputSize, 0.0);
     for (uint64_t i = 0; i < layerOutputSize; ++i) {
         activationOutput[i] = activationFunction->activation(preActivationOutput[i]);
@@ -67,20 +68,29 @@ void Layer::backwardPropagation(const std::vector<double>& dActivationOutput, co
     }
 
     std::vector<double> dPreActivation(layerOutputSize);
+
+#pragma omp parallel for
     for (uint64_t i = 0; i < layerOutputSize; ++i) {
         dPreActivation[i] = dActivationOutput[i] * activationFunction->activationBackwards(preActivationOutput[i]);
     }
 
     dWeights.assign(layerOutputSize, std::vector<double>(layerInputSize));
+
+#pragma omp parallel for
     for (uint64_t i = 0; i < layerOutputSize; ++i) {
+        const double factor = dPreActivation[i];
+
+#pragma omp simd
         for (uint64_t j = 0; j < layerInputSize; ++j) {
-            dWeights[i][j] = dPreActivation[i] * previousLayerOutput[j];
+            dWeights[i][j] = factor * previousLayerOutput[j];
         }
     }
 
     dBias = dPreActivation;
 
+#pragma omp parallel for
     for (uint64_t i = 0; i < layerOutputSize; ++i) {
+#pragma omp simd
         for (uint64_t j = 0; j < layerInputSize; ++j) {
             accumulatedDWeights[i][j] += dWeights[i][j];
         }
@@ -89,6 +99,8 @@ void Layer::backwardPropagation(const std::vector<double>& dActivationOutput, co
     ++numProcessedSamples;
 
     dPreviousLayerOutput.assign(layerInputSize, 0.0);
+
+#pragma omp parallel for
     for (uint64_t j = 0; j < layerInputSize; ++j) {
         std::vector<double> weightsColumn(layerOutputSize);
         for (uint64_t i = 0; i < layerOutputSize; ++i) {
