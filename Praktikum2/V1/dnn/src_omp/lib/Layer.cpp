@@ -49,6 +49,8 @@ void Layer::setParameters(std::vector<std::vector<double>> weights, std::vector<
 
 void Layer::forwardPropagation(const std::vector<double>& previousLayerOutput) {
     preActivationOutput.assign(layerOutputSize, 0.0);
+
+#pragma omp parallel for
     for (uint64_t i = 0; i < layerOutputSize; ++i) {
         preActivationOutput[i] = dotProduct(weights[i], previousLayerOutput) + bias[i];
     }

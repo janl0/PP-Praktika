@@ -10,7 +10,7 @@ namespace dnn {
 double dotProduct(const std::vector<double>& a, const std::vector<double>& b) {
     double result = 0.0;
 
-#pragma omp parallel for reduction(+:result)
+#pragma omp parallel simd reduction(+:result)
     for (std::size_t i = 0; i < a.size(); ++i) {
         result += a[i] * b[i];
     }
